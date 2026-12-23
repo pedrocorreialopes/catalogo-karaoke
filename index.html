@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo pesquisável de músicas para karaokê.">
+  <title>Catálogo de Músicas | Karaokê</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">♫</div>
+    <div>
+      <p class="eyebrow">CATÁLOGO DE KARAOKÊ</p>
+      <h1>Lista de Músicas</h1>
+      <p class="subtitle">Encontre músicas por artista, título, código ou trecho da letra.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary" aria-label="Resumo do catálogo">
+      <div><span class="summary-label">Registros no catálogo</span><strong id="totalRecords">Carregando…</strong></div>
+      <div><span class="summary-label">Resultados encontrados</span><strong id="filteredRecords">—</strong></div>
+      <div><span class="summary-label">Registros por página</span><strong>100</strong></div>
+    </section>
+
+    <section class="panel controls" aria-label="Pesquisa e classificação">
+      <div class="search-wrap">
+        <label for="searchInput">Pesquisar no catálogo</label>
+        <div class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Digite artista, música, código ou letra…" autocomplete="off">
+          <button id="clearSearch" class="clear-btn" type="button" aria-label="Limpar pesquisa" title="Limpar">×</button>
+        </div>
+      </div>
+      <div class="sort-controls">
+        <div>
+          <label for="sortField">Classificar por</label>
+          <select id="sortField">
+            <option value="artista">Artista</option>
+            <option value="musica">Música</option>
+            <option value="codigo">Código</option>
+            <option value="letra">Letra</option>
+          </select>
+        </div>
+        <button id="sortDirection" class="direction-btn" type="button" aria-label="Alterar ordem">A → Z</button>
+        <button id="resetButton" class="reset-btn" type="button">Limpar filtros</button>
+      </div>
+      <p class="hint">A pesquisa considera os quatro campos. Clique no título de uma coluna para classificar por ela.</p>
+    </section>
+
+    <section class="table-panel">
+      <div class="table-heading">
+        <div>
+          <h2>Relação de músicas</h2>
+          <p id="rangeText">Preparando registros…</p>
+        </div>
+        <div class="page-size">100 registros por página</div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th><button class="th-sort" data-sort="artista" type="button">Artista <span></span></button></th>
+              <th><button class="th-sort" data-sort="musica" type="button">Música <span></span></button></th>
+              <th class="code-col"><button class="th-sort" data-sort="codigo" type="button">Código <span></span></button></th>
+              <th><button class="th-sort" data-sort="letra" type="button">Letra <span></span></button></th>
+            </tr>
+          </thead>
+          <tbody id="musicRows">
+            <tr><td colspan="4" class="loading">Carregando catálogo…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <nav class="pagination" aria-label="Navegação entre páginas">
+        <button id="firstPage" type="button" aria-label="Primeira página">«</button>
+        <button id="prevPage" type="button">‹ Anterior</button>
+        <span id="pageInfo" aria-live="polite">Página —</span>
+        <button id="nextPage" type="button">Próxima ›</button>
+        <button id="lastPage" type="button" aria-label="Última página">»</button>
+      </nav>
+      <div class="jump-row">
+        <label for="pageInput">Ir para página</label>
+        <input id="pageInput" type="number" min="1" value="1">
+        <button id="goPage" type="button">Ir</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>Catálogo organizado a partir do PDF fornecido. Os textos foram extraídos do documento e podem conter eventuais falhas de leitura ou grafia da fonte original.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

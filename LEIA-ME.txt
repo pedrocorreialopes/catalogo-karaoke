@@ -1,0 +1,24 @@
+CATÁLOGO DE MÚSICAS — COMO USAR
+
+1. Extraia o arquivo ZIP para uma pasta.
+2. Abra index.html em um navegador moderno.
+3. Para a leitura dos dados, alguns navegadores bloqueiam fetch() em arquivos locais.
+   Se isso acontecer, publique a pasta em uma hospedagem estática ou execute um servidor local:
+       python -m http.server 8000
+   Depois acesse http://localhost:8000
+
+ARQUIVOS
+- index.html: estrutura do site
+- style.css: aparência responsiva para computador, tablet e celular
+- script.js: pesquisa, classificação e paginação
+- musicas.json: registros extraídos do PDF
+
+FUNCIONALIDADES
+- Pesquisa em Artista, Música, Código e Letra
+- Classificação por qualquer uma das quatro colunas, crescente/decrescente
+- Paginação com 100 registros por página
+- Navegação primeira/anterior/próxima/última página e salto direto
+- Layout responsivo
+
+OBSERVAÇÃO
+O PDF tem 297 páginas e a extração identificou 12.575 linhas de músicas. O nome do arquivo menciona 10.800, mas o número de linhas tabulares extraídas do conteúdo é maior. Os dados mantêm os textos lidos do PDF, inclusive eventuais grafias originais e campos de letra vazios.
